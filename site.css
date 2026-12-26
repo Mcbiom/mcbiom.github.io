@@ -78,7 +78,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{padding:8px 0;f
 .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(18px,calc((100vw - 1200px)/2)) 20px;scroll-padding-inline:max(18px,calc((100vw - 1200px)/2));scrollbar-width:none}
 .pick{flex:none;width:min(300px,78vw);scroll-snap-align:start;background:var(--cream);color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .pick svg{display:block;width:100%;background:var(--b)}.pick div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}.pick p{font-size:16px}.pick .btn{margin-top:auto;align-self:start}
-.picks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:34px}.picks-grid .pick{width:auto}
+.picks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:34px}.picks-grid .pick{width:auto}.picks-grid .btn{padding-left:14px;padding-right:14px;white-space:nowrap}
 .disc{font-size:15px;margin-top:18px}
 
 /* inner pages */

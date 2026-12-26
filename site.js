@@ -2,7 +2,7 @@
 // AMAZON ASSOCIATES: once you're accepted, put your tracking ID between
 // the quotes (it looks like yourname-21). Every Amazon pick on the site
 // then uses it, and the notices Amazon requires switch on.
-const AMAZON_TAG = '';
+const AMAZON_TAG = 'littlekickers-21';
 // ------------------------------------------------------------------
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

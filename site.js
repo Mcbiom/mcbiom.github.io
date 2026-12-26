@@ -11,7 +11,7 @@ const AMAZON_TAG = 'littlekickers-21';
   const ease = t => 1 - Math.pow(1 - t, 3), smooth = t => t * t * (3 - 2 * t);
 
   if (AMAZON_TAG) {
-    $$('a[data-pick]').forEach(a => { const u = new URL(a.href); u.searchParams.set('tag', AMAZON_TAG); a.href = u; a.textContent += ' (paid link)'; a.rel = 'sponsored noopener'; });
+    $$('a[data-pick]').forEach(a => { const u = new URL(a.href); u.searchParams.set('tag', AMAZON_TAG); a.href = u; const row = document.createElement('span'), ad = document.createElement('span'); row.className = 'buy'; ad.className = 'ad'; ad.textContent = 'Ad'; a.replaceWith(row); row.append(a, ad); a.rel = 'sponsored noopener'; });
     $$('[data-disclosure]').forEach(e => e.hidden = false);
   }
   const rail = $('.rail');

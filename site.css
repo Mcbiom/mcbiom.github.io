@@ -102,6 +102,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{padding:8px 0;f
 .more{background:#d5ecdf;padding:clamp(54px,8vw,100px) 0}
 .guide-card{text-decoration:none;transition:transform .2s}.guide-card:hover{transform:translateY(-4px)}.guide-card .gt{font-size:23px;line-height:1.15}.guide-card p,.lead .guide-card p{font-size:16px;margin:0}.guide-card b{margin-top:auto;color:var(--red);text-decoration:underline}
 .guide{max-width:720px;padding:clamp(34px,6vw,70px) 0 70px}.guide h1{font-size:clamp(36px,6vw,60px);margin:10px 0 14px}.guide h2{font-size:28px;margin:38px 0 10px}
+.text p+p{margin-top:14px}
 .guide p,.guide li{max-width:64ch;font-size:18px}.guide p+p{margin-top:14px}.guide li{margin:8px 0}.guide ul,.guide ol{padding-left:1.3em}.guide .by,.guide .disc,.guide .crumb{font-size:15px}.guide .disc{margin-bottom:26px}
 .guide .buy{display:inline-flex;align-items:center;gap:12px;margin-top:6px}.guide .ad{font-size:14px;font-weight:700;line-height:1;padding:5px 8px;border:1.5px solid;border-radius:6px}
 @media(max-width:700px){header.top nav a.wide{display:none}}

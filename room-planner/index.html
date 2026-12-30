@@ -91,7 +91,7 @@ header .home{color:inherit;font-weight:700;min-height:44px;display:inline-flex;a
 .sw.on{border-color:var(--red);background:none}
 .warn{color:var(--red);font-weight:600;font-size:15px}
 .shop{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:3px}.shop.big{display:flex;justify-content:center;background:var(--tape);color:var(--onTape);border-radius:6px;text-decoration:none}
-.buy{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.buy a{flex:none;font-size:15px}
+.buy{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.buy a{flex:none;max-width:55%;text-align:right;font-size:15px}
 .item{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 2px;background:none}
 .item span:last-child{color:var(--dim);font-size:14px;flex:none;max-width:55%;text-align:right}.item .warn{color:var(--red)!important}
 #stage{grid-area:stage;position:relative;overflow:hidden;background:var(--bg)}
@@ -155,7 +155,7 @@ const SETS={bromley:[['cbenchr','Bromley corner bench, right hand',0,0,{}],['dbe
    PAID: once a shop approves you, paste your affiliate link pattern here with {url} where the product address goes.
    Example for Awin: 'https://www.awin1.com/cread.php?awinmid=SHOP&awinaffid=YOU&ued={url}'. Leave '' for an ordinary link.
    est:1 = depth of the seat sections is estimated, est:2 = some sizes are estimated, hb = headboard height */
-const PAID={Dunelm:'',Very:''};
+const PAID={Dunelm:'',Very:'','Furniture Direct Online':''};
 const PRODUCTS=[
 {p:'angus',k:'sofa3',name:'Angus 3-seat sofa',g:'Living room',w:217,d:91,h:82,shop:'Dunelm',url:'https://www.dunelm.com/product/angus-faux-leather-3-seater-sofa-1000200474',c:'#a9683a'},
 {p:'lena',k:'sofa3',name:'Lena large 3-seat sofa',g:'Living room',w:209,d:93,h:86,shop:'Dunelm',url:'https://www.dunelm.com/product/lena-large-3-seater-sofa-1000255870',c:'#b9b2a6'},
@@ -192,7 +192,17 @@ const PRODUCTS=[
 {p:'sorenb',k:'bside',name:'Soren bedside table',g:'Bedroom',w:42,d:40,h:62,shop:'Dunelm',url:'https://www.dunelm.com/product/soren-2-drawer-bedside-table-1000285586',c:'#d8d4ca'},
 {p:'olneyd',k:'desk',name:'Olney wide desk',g:'Office',w:145.3,d:59.5,h:76.5,shop:'Dunelm',url:'https://www.dunelm.com/product/olney-wide-desk-1000277405'},
 {p:'elmwood',k:'desk',name:'Elmwood desk',g:'Office',w:120.6,d:45.7,h:72.9,shop:'Dunelm',url:'https://www.dunelm.com/product/elmwood-desk-1000166914',c:'#9a7b57'},
-{p:'cobalt',k:'desk',name:'Cobalt desk',g:'Office',w:79.6,d:55,h:75.5,shop:'Dunelm',url:'https://www.dunelm.com/product/cobalt-desk-grey-1000210446',c:'#9da4a8'}
+{p:'cobalt',k:'desk',name:'Cobalt desk',g:'Office',w:79.6,d:55,h:75.5,shop:'Dunelm',url:'https://www.dunelm.com/product/cobalt-desk-grey-1000210446',c:'#9da4a8'},
+{p:'chelsea',k:'corner',name:'Chelsea corner sofa, left hand',g:'Living room',w:214,d:167,h:85,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/chelsea-cream-left-corner-sofa',t:90,est:2,c:'#e6dcc8'},
+{p:'logan',k:'corner',name:'Logan corner sofa, left hand',g:'Living room',w:241,d:241,h:91,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/logan-double-corner-sofa-full-back-grey-black',t:89,c:'#7f8286'},
+{p:'chestnut',k:'corner',name:'Chestnut corner sofa, left hand',g:'Living room',w:241,d:241,h:85,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/chestnut-black-corner-sofa-enzo-fabric',t:92,c:'#3d3d41'},
+{p:'windsor',k:'corner',name:'Windsor large corner sofa, left hand',g:'Living room',w:269,d:269,h:95,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/windsor-large-corner-sofa-cream',t:94,c:'#e6dcc8'},
+{p:'olivia',k:'corner',name:'Olivia 6-seat corner sofa, left hand',g:'Living room',w:303,d:246,h:93,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/olivia-luxury-large-sofa-6-seater-universal-corner-black',t:90,c:'#3d3d41'},
+{p:'sloane',k:'sofa3',name:'Sloane 3-seat sofa',g:'Living room',w:208,d:97,h:89,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/sloane-luxury-large-3-seater-grey',c:'#8b8f95'},
+{p:'newton',k:'double',name:'Newton ottoman double bed',g:'Bedroom',w:151.5,d:213.5,h:55,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/kaydian-newton-ottoman-bed-frame-with-storage',hb:129},
+{p:'newtonk',k:'king',name:'Newton ottoman king size bed',g:'Bedroom',w:167.5,d:223,h:55,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/kaydian-newton-ottoman-bed-frame-with-storage',hb:129},
+{p:'clifton',k:'double',name:'Clifton ottoman double bed',g:'Bedroom',w:145.5,d:209.5,h:55,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/kaydian-clifton-ottoman-bed-frame-with-storage',hb:129},
+{p:'willow',k:'king',name:'Willow king size bed',g:'Bedroom',w:171,d:217,h:55,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/willow-bed-frame-in-soft-silver-velvet',hb:125,c:'#c3c6ca'}
 ];
 const prod=p=>PRODUCTS.find(x=>x.p===p),shopUrl=q=>PAID[q.shop]?PAID[q.shop].replace('{url}',encodeURIComponent(q.url)):q.url;
 const shopLink=(q,t,c='')=>`<a class="shop ${c}" href="${esc(shopUrl(q))}" target="_blank" rel="${PAID[q.shop]?'sponsored ':''}nofollow noopener">${esc(t)}</a>`;

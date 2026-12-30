@@ -27,7 +27,7 @@ const AMAZON_TAG = 'littlekickers-21';
     const pin = hero.querySelector('.pin'), sc = $('#scene'), L = [...sc.children], copy = hero.querySelector('.copy');
     const depth = [0, 10, 24, 46, 74, 74, 110];
     jobs.push(() => {
-      const p = still ? 0 : through(hero), vw = pin.clientWidth, vh = pin.clientHeight, w = Math.max(vw, vh * 1.18 * 4 / 3), h = w * .75;
+      const p = still ? 0 : through(hero), vw = pin.clientWidth, vh = pin.clientHeight - $('.wall').offsetHeight, w = Math.max(vw, vh * 1.18 * 4 / 3), h = w * .75;
       sc.style.width = w + 'px'; sc.style.height = h + 'px';
       const x = -(w - vw) * (vw < vh ? .86 - .5 * smooth(span(p, .35, 1)) : .5), t = smooth(span(p, 0, .8));
       // on narrow screens the island starts lower, leaving clear sky behind the words
@@ -69,7 +69,7 @@ const AMAZON_TAG = 'littlekickers-21';
     };
     const size = () => {
       W = cv.clientWidth; H = cv.clientHeight; D = Math.min(2, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D;
-      const head = jig.querySelector('.copy'), foot = jig.querySelector('.go'), t = head.offsetTop + head.offsetHeight + 22, b = foot.offsetTop - 20, w = Math.min(W - 36, (b - t) * 4 / 3), h = w * .75;
+      const t = 14, b = H - 14, w = Math.min(W - 28, (b - t) * 4 / 3), h = w * .75;
       B = { t, b, x: (W - w) / 2, y: t + (b - t - h) / 2, w, h, pw: w / C, ph: h / R };
       S = from.map((_, i) => {
         const p = shape(i), c = document.createElement('canvas'), m = B.pw * .34; c.width = (B.pw + 2 * m) * D; c.height = (B.ph + 2 * m) * D;
@@ -81,7 +81,7 @@ const AMAZON_TAG = 'littlekickers-21';
     jobs.push(() => {
       if (!B) return; const r = jig.getBoundingClientRect(); if (!still && (r.top > innerHeight || r.bottom < 0)) return;
       // starts as the section slides up, so the table is never empty
-      const p = still ? 1 : clamp((innerHeight - r.top) / (r.height - innerHeight * .1)), k = p.toFixed(4); if (k === last) return; last = k;
+      const p = still ? 1 : clamp((innerHeight - r.top) / (innerHeight * .95)), k = p.toFixed(4); if (k === last) return; last = k;
       cx.setTransform(D, 0, 0, D, 0, 0); cx.clearRect(0, 0, W, H); cx.fillStyle = '#38203f'; cx.beginPath(); cx.roundRect(B.x - 6, B.y - 6, B.w + 12, B.h + 12, 8); cx.fill();
       const order = from.map((f, i) => [i, smooth(span(p, .2 + f.at * .7, .52 + f.at * .7))]).sort((a, b) => b[1] - a[1]);
       for (const [i, t] of order) {

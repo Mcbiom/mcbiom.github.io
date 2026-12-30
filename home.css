@@ -1,0 +1,39 @@
+/* freshened home page: sits on top of site.css */
+h2{font-size:clamp(42px,7.4vw,104px);letter-spacing:-.02em;line-height:.98}
+.btn{font-size:18px}
+#hero{height:190vh}
+#hero h1{font-size:clamp(50px,7vw,112px);letter-spacing:-.025em;line-height:.94}
+#hero .copy p{max-width:33ch;margin-bottom:0;text-wrap:balance}
+/* the harbour row: each house is painted the colour of the section it opens */
+.houses{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+.house{display:block;text-decoration:none;color:var(--i)}
+.house svg{display:block;width:100%;overflow:visible;margin-bottom:-1px}
+.wall{display:block;background:var(--h);padding:6px clamp(8px,2vw,30px) clamp(14px,2vw,26px);text-align:center;height:clamp(74px,8.6vw,122px)}
+.wall b{display:block;font:400 clamp(24px,3.7vw,54px)/1.05 "Young Serif",Georgia,serif;letter-spacing:-.02em}
+.wall small{display:block;font-size:17px;margin-top:4px}
+.house svg g{transition:opacity .2s}.house:hover b,.house:focus-visible b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.house:focus-visible{outline-offset:-6px}
+@media(max-width:900px){.wall small{display:none}.wall{height:clamp(58px,9vw,80px)}}
+#colour{height:190vh}
+.shelf{padding-top:10px}
+#play{background:var(--dark);color:var(--cream);padding:clamp(56px,8vw,116px) 0}
+.sub{font-size:20px;margin-top:14px}
+.games{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);margin-top:clamp(28px,4vw,52px)}
+.game{text-decoration:none;display:block}.game img{width:100%;height:clamp(230px,36vw,500px);object-fit:cover;object-position:50% 60%;border-radius:6px}
+.game h3,#jigsaw h3{font-size:clamp(28px,3vw,42px);margin-top:18px}.game p{font-size:18px;margin:8px 0 10px;max-width:36ch}.game b{color:var(--gorse);text-decoration:underline;text-underline-offset:4px;font-size:18px}
+.game:hover b{text-decoration-thickness:3px}
+#jigsaw{height:auto;background:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(18px,3vw,50px);align-items:center;margin-top:clamp(44px,6vw,90px)}
+#jigsaw canvas{position:static;width:100%;height:clamp(300px,48vw,640px)}
+#jigsaw p{font-size:18px;margin:12px 0 20px}#jigsaw h3{margin:0}
+#room{isolation:isolate;padding:clamp(56px,8vw,116px) 0 clamp(48px,6vw,90px)}
+#room>.wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:0 clamp(20px,3vw,44px);align-items:end}
+#room h2{grid-column:1/-1;font-size:min(calc((100vw - 36px)/8),149px);white-space:nowrap}
+#room img{margin-top:clamp(-20px,-1vw,0px);position:relative;z-index:-1}
+#room .info{padding-bottom:clamp(0px,3vw,50px)}#room .info p{margin:0 0 20px}
+#room ul{list-style:none;padding:0;margin:30px 0 18px;border-top:2px solid #13243a33}#room li{border-bottom:2px solid #13243a33}#room li a{display:block;padding:12px 0;font-weight:700}
+#room .info .note{margin:0;font-size:15px!important}
+#planners{padding:clamp(56px,8vw,110px) 0}#planners h2{font-size:clamp(42px,5.6vw,80px)}
+.bar{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between}
+#picks{padding:clamp(54px,7vw,96px) 0}
+@media(max-width:860px){.games,#jigsaw,#room>.wrap{grid-template-columns:minmax(0,1fr)}.game img{height:58vw}#jigsaw canvas{height:74vw}#room .info{padding-top:18px}#colour{height:180vh}}
+@media(prefers-reduced-motion:reduce){#hero,#colour{height:auto}}

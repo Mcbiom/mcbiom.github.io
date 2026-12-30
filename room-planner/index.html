@@ -155,7 +155,7 @@ const SETS={bromley:[['cbenchr','Bromley corner bench, right hand',0,0,{}],['dbe
    PAID: once a shop approves you, paste your affiliate link pattern here with {url} where the product address goes.
    Example for Awin: 'https://www.awin1.com/cread.php?awinmid=SHOP&awinaffid=YOU&ued={url}'. Leave '' for an ordinary link.
    est:1 = depth of the seat sections is estimated, est:2 = some sizes are estimated, hb = headboard height */
-const PAID={Dunelm:'',Very:'','Furniture Direct Online':'','Cheap Furniture Warehouse':''};
+const PAID={Dunelm:'',Very:'','Furniture Direct Online':'','Cheap Furniture Warehouse':'https://www.awin1.com/cread.php?awinmid=107998&awinaffid=3206371&clickref=roomplanner&ued={url}'};
 const PRODUCTS=[
 {p:'angus',k:'sofa3',name:'Angus 3-seat sofa',g:'Living room',w:217,d:91,h:82,shop:'Dunelm',url:'https://www.dunelm.com/product/angus-faux-leather-3-seater-sofa-1000200474',c:'#a9683a'},
 {p:'lena',k:'sofa3',name:'Lena large 3-seat sofa',g:'Living room',w:209,d:93,h:86,shop:'Dunelm',url:'https://www.dunelm.com/product/lena-large-3-seater-sofa-1000255870',c:'#b9b2a6'},
@@ -215,7 +215,7 @@ const PRODUCTS=[
 {p:'penk',k:'sideb',name:'Penkridge sideboard',g:'Dining',w:149.6,d:41.7,h:85.4,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/penkridge-3-door-1-drawer-sideboard-grey-oak-tv-stand-console-table',c:'#a9aaa8'}
 ];
 const prod=p=>PRODUCTS.find(x=>x.p===p),shopUrl=q=>PAID[q.shop]?PAID[q.shop].replace('{url}',encodeURIComponent(q.url)):q.url;
-const shopLink=(q,t,c='')=>`<a class="shop ${c}" href="${esc(shopUrl(q))}" target="_blank" rel="${PAID[q.shop]?'sponsored ':''}nofollow noopener">${esc(t)}</a>`;
+const shopLink=(q,t,c='')=>`<a class="shop ${c}" href="${esc(shopUrl(q))}" target="_blank" rel="${PAID[q.shop]?'sponsored ':''}nofollow noopener">${esc(t)}${PAID[q.shop]?" (Ad)":""}</a>`;
 const small=()=>`<p class="dim" style="margin-top:12px">${Object.values(PAID).some(Boolean)?'Some shop links are paid links: we may earn a commission if you buy, at no extra cost to you. ':''}This planner is not run by these shops. Check the size on the shop's page before you buy.</p>`;
 const cat=k=>CAT.find(c=>c.k===k)||CAT.find(c=>c.k==='boxi');
 const FLAT=new Set(['rug','rugr']),ELL=new Set(['corner','ldesk']),HAND=new Set(['corner','ldesk','ksink','bath']);

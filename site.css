@@ -143,3 +143,4 @@ h1{letter-spacing:-.022em;line-height:.97}
 .aboutpage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}.aboutpage img{width:100%;border-radius:6px}.aboutpage .text{padding-bottom:20px}@media(max-width:860px){.aboutpage{grid-template-columns:minmax(0,1fr)}}
 p{text-wrap:pretty}
 main:has(>.street){display:flex;flex-direction:column}main:has(>.street)>:nth-last-child(2){flex:1 0 auto}
+.book .buy,.band .buy{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.book .buy{margin-top:auto}.book .buy .btn{margin:0}.book .ad,.band .ad{font-size:14px;font-weight:700;line-height:1;padding:5px 8px;border:1.5px solid;border-radius:6px}

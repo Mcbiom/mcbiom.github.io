@@ -12,6 +12,8 @@ const AMAZON_TAG = 'littlekickers-21';
 
   if (AMAZON_TAG) {
     $$('a[data-pick]').forEach(a => { const u = new URL(a.href); u.searchParams.set('tag', AMAZON_TAG); a.href = u; const row = document.createElement('span'), ad = document.createElement('span'); row.className = 'buy'; ad.className = 'ad'; ad.textContent = 'Ad'; a.replaceWith(row); row.append(a, ad); a.rel = 'sponsored noopener'; });
+    // pictures that link to the same place as a labelled button beside them
+    $$('a[data-tag]').forEach(a => { const u = new URL(a.href); u.searchParams.set('tag', AMAZON_TAG); a.href = u; a.rel = 'sponsored noopener'; });
     $$('[data-disclosure]').forEach(e => e.hidden = false);
   }
   const rail = $('.rail');

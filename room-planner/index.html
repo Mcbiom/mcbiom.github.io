@@ -155,7 +155,7 @@ const SETS={bromley:[['cbenchr','Bromley corner bench, right hand',0,0,{}],['dbe
    PAID: once a shop approves you, paste your affiliate link pattern here with {url} where the product address goes.
    Example for Awin: 'https://www.awin1.com/cread.php?awinmid=SHOP&awinaffid=YOU&ued={url}'. Leave '' for an ordinary link.
    est:1 = depth of the seat sections is estimated, est:2 = some sizes are estimated, hb = headboard height */
-const PAID={Dunelm:'',Very:'','Furniture Direct Online':'','Cheap Furniture Warehouse':'https://www.awin1.com/cread.php?awinmid=107998&awinaffid=3206371&clickref=roomplanner&ued={url}'};
+const PAID={Dunelm:'',Very:'','Furniture Direct Online':'','Cheap Furniture Warehouse':'https://www.awin1.com/cread.php?awinmid=107998&awinaffid=3206371&clickref=roomplanner&ued={url}','Mattress Online':''};
 const PRODUCTS=[
 {p:'angus',k:'sofa3',name:'Angus 3-seat sofa',g:'Living room',w:217,d:91,h:82,shop:'Dunelm',url:'https://www.dunelm.com/product/angus-faux-leather-3-seater-sofa-1000200474',c:'#a9683a'},
 {p:'lena',k:'sofa3',name:'Lena large 3-seat sofa',g:'Living room',w:209,d:93,h:86,shop:'Dunelm',url:'https://www.dunelm.com/product/lena-large-3-seater-sofa-1000255870',c:'#b9b2a6'},
@@ -212,7 +212,17 @@ const PRODUCTS=[
 {p:'xander',k:'tvu',name:'Xander TV stand, up to 43 inch',g:'Living room',w:120,d:42.1,h:45,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/xander-tv-stand-with-led-lights-fits-up-to-43-inch-tv-white-fast-delivery',c:'#f0efeb'},
 {p:'yakker',k:'coffee',name:'Yakker oak coffee table',g:'Living room',w:121,d:50,h:40,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/habitat-60-yakker-coffee-table-by-guy-selwood-miller-oak-living-room-furniture'},
 {p:'carina',k:'sideb',name:'Carina large sideboard',g:'Dining',w:145,d:45,h:75,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/carina-large-sideboard-oak-living-room-storage-tv-media-unit-with-drawers',c:'#c79a5e'},
-{p:'penk',k:'sideb',name:'Penkridge sideboard',g:'Dining',w:149.6,d:41.7,h:85.4,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/penkridge-3-door-1-drawer-sideboard-grey-oak-tv-stand-console-table',c:'#a9aaa8'}
+{p:'penk',k:'sideb',name:'Penkridge sideboard',g:'Dining',w:149.6,d:41.7,h:85.4,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/penkridge-3-door-1-drawer-sideboard-grey-oak-tv-stand-console-table',c:'#a9aaa8'},
+{p:'asp1',k:'single',name:'Aspire ottoman bed, single',g:'Bedroom',w:102,d:205,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Aspire-Ottoman-Storage-Bed-P2713',hb:96,c:'#b9bbbd'},
+{p:'asp2',k:'double',name:'Aspire ottoman bed, double',g:'Bedroom',w:149,d:205,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Aspire-Ottoman-Storage-Bed-P2713',hb:96,c:'#b9bbbd'},
+{p:'asp3',k:'king',name:'Aspire ottoman bed, king size',g:'Bedroom',w:162,d:215,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Aspire-Ottoman-Storage-Bed-P2713',hb:96,c:'#b9bbbd'},
+{p:'falc2',k:'double',name:'Falcini ottoman bed, double',g:'Bedroom',w:148,d:210,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Novo-Falcini-Ottoman-Bed-Frame-P2134',hb:128,c:'#9a9da1'},
+{p:'falc3',k:'king',name:'Falcini ottoman bed, king size',g:'Bedroom',w:162,d:219,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Novo-Falcini-Ottoman-Bed-Frame-P2134',hb:128,c:'#9a9da1'},
+{p:'falc4',k:'sking',name:'Falcini ottoman bed, super king',g:'Bedroom',w:192,d:219,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Novo-Falcini-Ottoman-Bed-Frame-P2134',hb:128,c:'#9a9da1'},
+{p:'conn2',k:'double',name:'Connaught ottoman bed, double',g:'Bedroom',w:148,d:233,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Novo-Connaught-Ottoman-Bed-Frame-P2965',hb:122,c:'#5f6368'},
+{p:'conn3',k:'king',name:'Connaught ottoman bed, king size',g:'Bedroom',w:163,d:243,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Novo-Connaught-Ottoman-Bed-Frame-P2965',hb:122,c:'#5f6368'},
+{p:'hayes1',k:'single',name:'Silentnight Hayes bed, single',g:'Bedroom',w:99,d:202,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Silentnight-Hayes-White-Wooden-Bed-Frame-P1885',hb:100,c:'#f0efeb'},
+{p:'hayes3',k:'king',name:'Silentnight Hayes bed, king size',g:'Bedroom',w:159,d:212,h:55,shop:'Mattress Online',url:'https://www.mattressonline.co.uk/Product/Silentnight-Hayes-White-Wooden-Bed-Frame-P1885',hb:100,c:'#f0efeb'}
 ];
 const prod=p=>PRODUCTS.find(x=>x.p===p),shopUrl=q=>PAID[q.shop]?PAID[q.shop].replace('{url}',encodeURIComponent(q.url)):q.url;
 const shopLink=(q,t,c='')=>`<a class="shop ${c}" href="${esc(shopUrl(q))}" target="_blank" rel="${PAID[q.shop]?'sponsored ':''}nofollow noopener">${esc(t)}${PAID[q.shop]?" (Ad)":""}</a>`;

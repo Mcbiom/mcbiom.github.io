@@ -68,6 +68,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{padding:8px 0;f
 #fly>img{object-position:58% 50%}
 
 /* planners */
+#room{background:#f5f2e8;padding:clamp(48px,6vw,90px) 0}
+#room>.wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,60px);align-items:center}
+#room p{margin:16px 0 22px;font-size:19px}
+@media(max-width:860px){#room>.wrap{grid-template-columns:minmax(0,1fr)}}
 #planners{background:#0f6b66;color:var(--cream);padding:clamp(64px,10vw,130px) 0}
 #planners>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:center}
 .sheet{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 26px 60px #04302e88;transform:rotate(-1.5deg)}

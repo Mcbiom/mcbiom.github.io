@@ -155,7 +155,7 @@ const SETS={bromley:[['cbenchr','Bromley corner bench, right hand',0,0,{}],['dbe
    PAID: once a shop approves you, paste your affiliate link pattern here with {url} where the product address goes.
    Example for Awin: 'https://www.awin1.com/cread.php?awinmid=SHOP&awinaffid=YOU&ued={url}'. Leave '' for an ordinary link.
    est:1 = depth of the seat sections is estimated, est:2 = some sizes are estimated, hb = headboard height */
-const PAID={Dunelm:'',Very:'','Furniture Direct Online':''};
+const PAID={Dunelm:'',Very:'','Furniture Direct Online':'','Cheap Furniture Warehouse':''};
 const PRODUCTS=[
 {p:'angus',k:'sofa3',name:'Angus 3-seat sofa',g:'Living room',w:217,d:91,h:82,shop:'Dunelm',url:'https://www.dunelm.com/product/angus-faux-leather-3-seater-sofa-1000200474',c:'#a9683a'},
 {p:'lena',k:'sofa3',name:'Lena large 3-seat sofa',g:'Living room',w:209,d:93,h:86,shop:'Dunelm',url:'https://www.dunelm.com/product/lena-large-3-seater-sofa-1000255870',c:'#b9b2a6'},
@@ -202,7 +202,17 @@ const PRODUCTS=[
 {p:'newton',k:'double',name:'Newton ottoman double bed',g:'Bedroom',w:151.5,d:213.5,h:55,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/kaydian-newton-ottoman-bed-frame-with-storage',hb:129},
 {p:'newtonk',k:'king',name:'Newton ottoman king size bed',g:'Bedroom',w:167.5,d:223,h:55,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/kaydian-newton-ottoman-bed-frame-with-storage',hb:129},
 {p:'clifton',k:'double',name:'Clifton ottoman double bed',g:'Bedroom',w:145.5,d:209.5,h:55,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/kaydian-clifton-ottoman-bed-frame-with-storage',hb:129},
-{p:'willow',k:'king',name:'Willow king size bed',g:'Bedroom',w:171,d:217,h:55,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/willow-bed-frame-in-soft-silver-velvet',hb:125,c:'#c3c6ca'}
+{p:'willow',k:'king',name:'Willow king size bed',g:'Bedroom',w:171,d:217,h:55,shop:'Furniture Direct Online',url:'https://furnituredirectonline.co.uk/products/willow-bed-frame-in-soft-silver-velvet',hb:125,c:'#c3c6ca'},
+{p:'camb',k:'ward3',name:'Camberley mirrored wardrobe',g:'Bedroom',w:119,d:58,h:192,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/camberley-3-door-3-drawer-mirrored-wardrobe-white-elegant-spacious-bedroom',c:'#f0efeb'},
+{p:'hanna',k:'ward3',name:'Hanna 4-door mirrored wardrobe',g:'Bedroom',w:172.6,d:53,h:194,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/hanna-4-door-2-drawer-mirrored-combi-wardrobe-grey-oak-storage-bedroom',c:'#a9aaa8'},
+{p:'lisson',k:'drawers',name:'Lisson 6-drawer chest',g:'Bedroom',w:154,d:42.2,h:79.9,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/lisson-6-drawer-chest-white-spacious-and-stylish-bedroom-storage-solution',c:'#f0efeb'},
+{p:'prague',k:'drawers',name:'Prague 6-drawer chest',g:'Bedroom',w:149.9,d:41.6,h:79.1,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/prague-gloss-6-drawer-chest-white-for-bedroom-hallway-storage-organiser',c:'#f0efeb'},
+{p:'malibu',k:'drawers',name:'Malibu 7-drawer chest',g:'Bedroom',w:75,d:39.5,h:110,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/malibu-7-drawer-chest-black-oak-effect',c:'#4a4643'},
+{p:'cambb',k:'bside',name:'Camberley bedside chest',g:'Bedroom',w:35,d:38.5,h:64.8,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/camberley-3-drawer-graduated-bedside-chest-light-oak-nightstand-with-drawers'},
+{p:'xander',k:'tvu',name:'Xander TV stand, up to 43 inch',g:'Living room',w:120,d:42.1,h:45,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/xander-tv-stand-with-led-lights-fits-up-to-43-inch-tv-white-fast-delivery',c:'#f0efeb'},
+{p:'yakker',k:'coffee',name:'Yakker oak coffee table',g:'Living room',w:121,d:50,h:40,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/habitat-60-yakker-coffee-table-by-guy-selwood-miller-oak-living-room-furniture'},
+{p:'carina',k:'sideb',name:'Carina large sideboard',g:'Dining',w:145,d:45,h:75,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/carina-large-sideboard-oak-living-room-storage-tv-media-unit-with-drawers',c:'#c79a5e'},
+{p:'penk',k:'sideb',name:'Penkridge sideboard',g:'Dining',w:149.6,d:41.7,h:85.4,shop:'Cheap Furniture Warehouse',url:'https://cheapfurniturewarehouse.co.uk/products/penkridge-3-door-1-drawer-sideboard-grey-oak-tv-stand-console-table',c:'#a9aaa8'}
 ];
 const prod=p=>PRODUCTS.find(x=>x.p===p),shopUrl=q=>PAID[q.shop]?PAID[q.shop].replace('{url}',encodeURIComponent(q.url)):q.url;
 const shopLink=(q,t,c='')=>`<a class="shop ${c}" href="${esc(shopUrl(q))}" target="_blank" rel="${PAID[q.shop]?'sponsored ':''}nofollow noopener">${esc(t)}</a>`;
